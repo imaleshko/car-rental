@@ -77,20 +77,6 @@ INSERT INTO `clients` VALUES (1,'Олександр','Мельник','Іван�
 UNLOCK TABLES;
 
 --
--- Temporary view structure for view `ended_agreement`
---
-
-DROP TABLE IF EXISTS `ended_agreement`;
-/*!50001 DROP VIEW IF EXISTS `ended_agreement`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `ended_agreement` AS SELECT 
- 1 AS `agreement_date`,
- 1 AS `agreement_duration_days`,
- 1 AS `agreement_cost`*/;
-SET character_set_client = @saved_cs_client;
-
---
 -- Table structure for table `models`
 --
 
@@ -148,27 +134,9 @@ CREATE TABLE `rental_agreements` (
 
 LOCK TABLES `rental_agreements` WRITE;
 /*!40000 ALTER TABLE `rental_agreements` DISABLE KEYS */;
-INSERT INTO `rental_agreements` VALUES (1,1,1,'2026-10-01',5,1000.00,'2026-10-06'),(2,2,2,'2026-10-02',3,7500.00,'2026-10-05'),(3,3,3,'2026-10-05',7,6300.00,'2026-10-12'),(4,4,4,'2026-10-10',2,4000.00,NULL),(5,5,5,'2026-10-15',10,10000.00,NULL),(6,6,7,'2026-10-18',4,3400.00,'2026-10-22'),(7,2,8,'2026-10-20',5,5500.00,'2026-10-25'),(8,8,9,'2026-10-25',1,1400.00,'2026-10-26'),(9,9,10,'2026-10-28',3,2850.00,'2026-10-31'),(10,10,1,'2026-11-01',14,16800.00,NULL),(11,3,1,'2026-10-10',5,6000.00,'2026-10-15'),(12,3,11,'2026-11-05',2,2400.00,'2026-11-07'),(13,1,2,'2026-11-15',3,7500.00,'2026-11-18'),(14,8,3,'2026-11-01',4,3600.00,'2026-11-05'),(15,9,3,'2026-11-10',2,1800.00,NULL);
+INSERT INTO `rental_agreements` VALUES (1,1,1,'2026-10-01',5,6000.00,'2026-10-06'),(2,2,2,'2026-10-02',3,7500.00,'2026-10-05'),(3,3,3,'2026-10-05',7,6300.00,'2026-10-12'),(4,4,4,'2026-10-10',2,4000.00,NULL),(5,5,5,'2026-10-15',10,10000.00,NULL),(6,6,7,'2026-10-18',4,3400.00,'2026-10-22'),(7,2,8,'2026-10-20',5,5500.00,'2026-10-25'),(8,8,9,'2026-10-25',1,1400.00,'2026-10-26'),(9,9,10,'2026-10-28',3,2850.00,'2026-10-31'),(10,10,1,'2026-11-01',14,16800.00,NULL),(11,3,1,'2026-10-10',5,6000.00,'2026-10-15'),(12,3,11,'2026-11-05',2,2400.00,'2026-11-07'),(13,1,2,'2026-11-15',3,7500.00,'2026-11-18'),(14,8,3,'2026-11-01',4,3600.00,'2026-11-05'),(15,9,3,'2026-11-10',2,1800.00,NULL);
 /*!40000 ALTER TABLE `rental_agreements` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Final view structure for view `ended_agreement`
---
-
-/*!50001 DROP VIEW IF EXISTS `ended_agreement`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `ended_agreement` AS select `rental_agreements`.`agreement_date` AS `agreement_date`,`rental_agreements`.`agreement_duration_days` AS `agreement_duration_days`,`rental_agreements`.`agreement_cost` AS `agreement_cost` from `rental_agreements` where (`rental_agreements`.`return_date` is not null) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -179,4 +147,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-09 10:20:33
+-- Dump completed on 2026-12-10 12:05:25
